@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trader Faisal VIP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Inter:wght@400;600;800;900&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,sans-serif;
+  background:#020617;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Animated Background */
+.bg{
+  position:fixed;inset:0;z-index:-3;
+  background:
+  radial-gradient(circle at 20% 20%,rgba(0,255,136,.25),transparent 25%),
+  radial-gradient(circle at 80% 15%,rgba(255,0,70,.22),transparent 25%),
+  radial-gradient(circle at 50% 90%,rgba(0,183,255,.18),transparent 30%),
+  #020617;
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+  linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:45px 45px;
+  animation:move 18s linear infinite;
+}
+@keyframes move{to{background-position:90px 90px}}
+
+nav{
+  position:fixed;top:15px;left:50%;transform:translateX(-50%);
+  width:92%;max-width:1150px;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-radius:22px;
+  background:rgba(2,6,23,.72);
+  border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(20px);
+}
+.brand{
+  font-family:Orbitron,sans-serif;
+  font-size:22px;font-weight:900;
+  color:#00ff99;text-shadow:0 0 18px #00ff99;
+}
+.brand span{color:#ff3355;text-shadow:0 0 18px #ff3355}
+nav a{
+  color:white;text-decoration:none;margin-left:16px;font-weight:700;
+}
+.nav-btn{
+  padding:10px 16px;border-radius:14px;
+  color:#020617!important;
+  background:linear-gradient(135deg,#00ff99,#00c8ff);
+  box-shadow:0 0 20px rgba(0,255,153,.45);
+}
+
+.hero{
+  min-height:100vh;
+  display:grid;place-items:center;
+  padding:120px 22px 70px;
+}
+.hero-box{
+  max-width:1100px;width:100%;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:25px;
+  align-items:center;
+}
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:34px;
+  backdrop-filter:blur(22px);
+  box-shadow:0 0 60px rgba(0,255,153,.14), inset 0 0 35px rgba(255,255,255,.03);
+}
+.left{padding:48px}
+.badge{
+  display:inline-flex;gap:8px;align-items:center;
+  padding:9px 16px;border-radius:999px;
+  color:#00ff99;background:rgba(0,255,153,.1);
+  border:1px solid rgba(0,255,153,.28);
+  margin-bottom:20px;font-weight:800;
+}
+h1{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(38px,6vw,76px);
+  line-height:1.05;margin-bottom:20px;
+}
+.green{color:#00ff99;text-shadow:0 0 25px rgba(0,255,153,.9)}
+.red{color:#ff3355;text-shadow:0 0 25px rgba(255,51,85,.9)}
+.left p{
+  color:#cbd5e1;font-size:18px;line-height:1.7;max-width:720px;
+}
+.actions{margin-top:30px;display:flex;gap:15px;flex-wrap:wrap}
+.btn{
+  display:inline-block;text-decoration:none;
+  padding:15px 24px;border-radius:16px;
+  font-weight:900;color:#020617;
+  background:linear-gradient(135deg,#00ff99,#00c8ff);
+  box-shadow:0 0 28px rgba(0,255,153,.4);
+}
+.btn.dark{
+  color:white;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:none;
+}
+
+.signal-card{
+  padding:28px;
+  animation:float 4s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+.signal-title{
+  font-family:Orbitron,sans-serif;
+  color:#00ff99;margin-bottom:18px;
+}
+.market{
+  padding:16px;border-radius:18px;background:#07111f;
+  margin-bottom:14px;border:1px solid rgba(255,255,255,.1);
+}
+.row{display:flex;justify-content:space-between;margin:8px 0;color:#cbd5e1}
+.buy{color:#00ff99;font-weight:900}
+.sell{color:#ff3355;font-weight:900}
+.bar{
+  height:10px;background:#111827;border-radius:99px;overflow:hidden;margin-top:10px;
+}
+.bar span{
+  display:block;height:100%;width:82%;
+  background:linear-gradient(90deg,#00ff99,#00c8ff);
+  box-shadow:0 0 18px #00ff99;
+}
+
+section{
+  max-width:1150px;margin:auto;padding:70px 22px;
+}
+.title{
+  text-align:center;font-family:Orbitron,sans-serif;
+  font-size:36px;margin-bottom:35px;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;
+}
+.card{
+  padding:28px;border-radius:26px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(16px);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 35px rgba(0,255,153,.22);
+}
+.card h3{color:#00ff99;margin-bottom:12px}
+.card p{color:#cbd5e1;line-height:1.6}
+.icon{font-size:34px;margin-bottom:12px}
+
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;
+}
+.stat{
+  text-align:center;padding:25px;border-radius:24px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+}
+.stat h2{font-size:38px;color:#00ff99}
+.stat p{color:#94a3b8}
+
+.price{
+  font-size:44px;font-weight:900;color:#00ff99;
+  margin:15px 0;text-shadow:0 0 18px rgba(0,255,153,.6);
+}
+.popular{
+  border:1px solid rgba(0,255,153,.45);
+  box-shadow:0 0 40px rgba(0,255,153,.15);
+}
+
+.faq details{
+  margin-bottom:14px;padding:18px;border-radius:18px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+}
+.faq summary{cursor:pointer;font-weight:900;color:#00ff99}
+.faq p{margin-top:10px;color:#cbd5e1;line-height:1.6}
+
+.disclaimer{
+  border-color:rgba(255,200,0,.35);
+  background:rgba(255,200,0,.07);
+}
+
+.float-btn{
+  position:fixed;right:18px;bottom:18px;z-index:30;
+  padding:15px 20px;border-radius:999px;
+  background:linear-gradient(135deg,#00ff99,#00c8ff);
+  color:#020617;text-decoration:none;font-weight:900;
+  box-shadow:0 0 30px rgba(0,255,153,.5);
+}
+
+footer{
+  text-align:center;padding:32px;color:#94a3b8;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:850px){
+  .hero-box{grid-template-columns:1fr}
+  nav .links a:not(.nav-btn){display:none}
+  .left{padding:35px 22px}
+}
+</style>
+</head>
+
+<body>
+<div class="bg"></div>
+
+<nav>
+  <div class="brand">TRADER <span>FAISAL</span></div>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#plans">Plans</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-btn" href="https://t.me/TraderFaisalAhmed">Join VIP</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-box">
+    <div class="left glass">
+      <div class="badge">⚡ Premium Trading Community</div>
+      <h1><span class="green">TRADE SMART</span><br><span class="red">NOT RANDOM</span></h1>
+      <p>
+        Price Action, Support Resistance, Risk Management, Market Psychology এবং
+        disciplined trading শেখার জন্য professional VIP community.
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://t.me/TraderFaisalAhmed">Join Telegram</a>
+        <a class="btn dark" href="#plans">View VIP Plans</a>
+      </div>
+    </div>
+
+    <div class="signal-card glass">
+      <h3 class="signal-title">LIVE SETUP PREVIEW</h3>
+      <div class="market">
+        <div class="row"><span>Asset</span><b>EUR/USD OTC</b></div>
+        <div class="row"><span>Trend</span><b class="buy">Bullish</b></div>
+        <div class="row"><span>Setup</span><b>Support Bounce</b></div>
+        <div class="row"><span>Confidence</span><b class="buy">82%</b></div>
+        <div class="bar"><span></span></div>
+      </div>
+      <p style="color:#fbbf24;font-size:14px">
+        Demo preview only. No guaranteed profit.
+      </p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="stats">
+    <div class="stat"><h2>24/7</h2><p>Community Access</p></div>
+    <div class="stat"><h2>1M</h2><p>Scalping Focus</p></div>
+    <div class="stat"><h2>S/R</h2><p>Price Action</p></div>
+    <div class="stat"><h2>Risk</h2><p>Money Control</p></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="title">VIP Features</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">📊</div><h3>Market Analysis</h3><p>Trend, support, resistance এবং candle confirmation শেখানো হবে।</p></div>
+    <div class="card"><div class="icon">🧠</div><h3>Risk Management</h3><p>Capital protect করার জন্য practical money management guide।</p></div>
+    <div class="card"><div class="icon">🎯</div><h3>Smart Entry</h3><p>Entry নেওয়ার আগে confirmation, timing এবং market condition বুঝানো হবে।</p></div>
+    <div class="card"><div class="icon">🔥</div><h3>Psychology</h3><p>Greed, revenge trade এবং overtrade control করার system।</p></div>
+  </div>
+</section>
+
+<section id="plans">
+  <h2 class="title">VIP Plans</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Basic VIP</h3>
+      <div class="price">৳999</div>
+      <p>1 Month Access<br>Telegram VIP Group<br>Learning Support</p><br>
+      <a class="btn" href="https://t.me/TraderFaisalAhmed">Buy Now</a>
+    </div>
+
+    <div class="card popular">
+      <h3>Premium VIP</h3>
+      <div class="price">৳1499</div>
+      <p>Advanced Notes<br>Priority Support<br>Risk Plan Guide</p><br>
+      <a class="btn" href="https://t.me/TraderFaisalAhmed">Join Premium</a>
+    </div>
+
+    <div class="card">
+      <h3>Lifetime Learning</h3>
+      <div class="price">৳2999</div>
+      <p>Learning Materials<br>Community Access<br>Trading Roadmap</p><br>
+      <a class="btn" href="https://t.me/TraderFaisalAhmed">Contact Admin</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="title">FAQ</h2>
+  <div class="faq">
+    <details>
+      <summary>VIP এ কি guaranteed profit আছে?</summary>
+      <p>না। Trading risky. এখানে learning, analysis এবং risk control শেখানো হয়।</p>
+    </details>
+    <details>
+      <summary>Payment কিভাবে করব?</summary>
+      <p>Telegram admin এর সাথে contact করে bKash/Nagad/manual payment করা যাবে।</p>
+    </details>
+    <details>
+      <summary>Beginner হলে join করতে পারব?</summary>
+      <p>হ্যাঁ, beginner friendly ভাবে price action এবং risk management শেখানো হবে।</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="card disclaimer">
+    <h3>⚠️ Risk Disclaimer</h3>
+    <p>
+      Trading risky. এই website education purpose এর জন্য।
+      কোনো 100% profit, sure income বা guaranteed winning claim করা হচ্ছে না।
+    </p>
+  </div>
+</section>
+
+<a class="float-btn" href="https://t.me/TraderFaisalAhmed">💬 Join VIP</a>
+
+<footer>
+  Developer: @TraderFaisalAhmed | © 2026 Trader Faisal
+</footer>
+
+</body>
+</html>
